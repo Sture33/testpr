@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+
+<div class="questions" style="display: flex;">
+
+{%for i in list%}
+<div class="question" style="width: 100%;">
+
+<h3>{{i}}</h3>
+<p>{{i.answer_a}}</p>
+<p>{{i.answer_b}}</p>
+<p>{{i.answer_c}}</p>
+<p>{{i.answer_d}}</p>
+</div>
+{%endfor%}
+</div>
+
+
+<form method="post" action="{% url 'create' %}">
+    {% csrf_token %}
+    <input type="hidden" name="mother" value="{{ mother.id }}">
+    <input type="text" name="question" placeholder="Вопрос">
+    <input type="text" name="answer_a" placeholder="Ответ A">
+    <input type="text" name="answer_b" placeholder="Ответ B">
+    <input type="text" name="answer_c" placeholder="Ответ C">
+    <input type="text" name="answer_d" placeholder="Ответ D">
+    <button type="submit">Создать</button>
+</form>
+</body>
+</html>
